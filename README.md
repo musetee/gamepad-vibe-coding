@@ -1,6 +1,6 @@
 # 🎮 gamepad-vibe-coding
 
-💻 [System requirements](#-system-requirements) · 🧭 [Install](#-install) · 🕹️ [Button map](#️-button-map) · 🛠️ [Common problems](#️-common-problems)
+💻 [System requirements](#-system-requirements) · 🧭 [Install](#-install) · 🎯 [Button map](#-button-map) · 🔧 [Common problems](#-common-problems)
 
 An [AntiMicroX](https://github.com/AntiMicroX/antimicrox) profile that lets you drive AI coding agents (Claude Code, Codex) inside [herdr](https://herdr.dev) with an Xbox-layout gamepad: talk instead of type with Windows voice typing, approve prompts, move between panes and workspaces, and use the mouse, without going back to keyboard and mouse.
 
@@ -13,7 +13,7 @@ It uses only herdr's default shortcuts, so it also works when you attach to anot
 | Computer | Windows 11 (the computer the gamepad is plugged into) |
 | Gamepad | Xbox layout (XInput); optional back paddles and extra shoulder buttons |
 | Mapper | AntiMicroX 3.6 or newer |
-| Terminal | **WezTerm or the classic console (`conhost.exe`), not Windows Terminal**: see [Common problems](#️-common-problems) |
+| Terminal | **WezTerm or the classic console (`conhost.exe`), not Windows Terminal**: see [Common problems](#-common-problems) |
 | Voice | Windows voice typing (`Win+H`), built in |
 | Input method | Microsoft Pinyin, if you switch Chinese / English with `Shift` |
 
@@ -33,7 +33,7 @@ It uses only herdr's default shortcuts, so it also works when you attach to anot
    Any order works; the profile does not change.
 4. Check: in WezTerm, press the left stick: the voice typing bar appears.
 
-## 🕹️ Button map
+## 🎯 Button map
 
 ### Normal layer
 
@@ -70,7 +70,7 @@ To approve a prompt: View to jump to it, read it, D-pad to pick an option, A.
 
 No button sends `ctrl+c`, so a stray press never interrupts an agent.
 
-## 🛠️ Common problems
+## 🔧 Common problems
 
 | Problem | Cause and fix |
 | :--- | :--- |
