@@ -2,9 +2,9 @@
 
 💻 [System requirements](#-system-requirements) · 🧭 [Install](#-install) · 🎯 [Button map](#-button-map) · 🔧 [Common problems](#-common-problems)
 
-An [AntiMicroX](https://github.com/AntiMicroX/antimicrox) profile that lets you drive AI coding agents (Claude Code, Codex) inside [herdr](https://herdr.dev) with an Xbox-layout gamepad: talk instead of type with Windows voice typing, approve prompts, move between panes and workspaces, and use the mouse, without going back to keyboard and mouse.
+An [AntiMicroX](https://github.com/AntiMicroX/antimicrox) profile that lets you drive AI coding agents (Claude Code, Codex) in a terminal with an Xbox-layout gamepad: talk instead of type with Windows voice typing, approve prompts, copy, paste, take screenshots, and use the mouse, without going back to keyboard and mouse.
 
-It uses only herdr's default shortcuts, so it also works when you attach to another computer with `herdr --remote`.
+It sends only plain keys and mouse buttons, no terminal-multiplexer shortcuts, so it works in any terminal or app.
 
 ## 💻 System requirements
 
@@ -15,7 +15,6 @@ It uses only herdr's default shortcuts, so it also works when you attach to anot
 | Mapper | AntiMicroX 3.6 or newer |
 | Terminal | **WezTerm or the classic console (`conhost.exe`), not Windows Terminal**: see [Common problems](#-common-problems) |
 | Voice | Windows voice typing (`Win+H`), built in |
-| Input method | Microsoft Pinyin, if you switch Chinese / English with `Shift` |
 
 ## 🧭 Install
 
@@ -26,8 +25,8 @@ It uses only herdr's default shortcuts, so it also works when you attach to anot
    | Extra button | Copies | Result |
    | :--- | :--- | :--- |
    | Back paddle (right) | Left stick click | Voice typing |
-   | Back paddle (left) | View | Jump to the pane asking for approval |
-   | Small shoulder (left) | Right stick click | `Alt+Tab` |
+   | Back paddle (left) | View | `Alt+Tab` |
+   | Small shoulder (left) | Right stick click | Middle click |
    | Small shoulder (right) | Menu | Hold for layer 2 |
 
    Any order works; the profile does not change.
@@ -41,39 +40,38 @@ It uses only herdr's default shortcuts, so it also works when you attach to anot
 | :--- | :--- | :--- |
 | Left stick | Move the mouse (speed 125; change it in AntiMicroX → left stick → Mouse Settings) | |
 | Right stick up / down | Scroll | mouse wheel |
-| LT | herdr navigate mode: D-pad ↑↓ workspace, ←→ pane | `ctrl+b`, then `w` |
-| RT | Switch Chinese / English | `Shift` |
+| Right stick click | Middle click (open a link in a new browser tab) | |
+| LB | Left click | |
+| RB | Right click | |
+| RT | Paste | `Ctrl+V` |
 | A | Confirm, send | `Enter` |
 | B | Cancel | `Esc` |
 | X | Delete a character | `Backspace` |
-| Y | Complete | `Tab` |
+| Y | Screenshot | `Win+Shift+S` |
 | D-pad | Arrow keys | `↑ ↓ ← →` |
 | Left stick click | Voice typing on / off | `Win+H` |
-| Right stick click | Switch Windows window | `Alt+Tab` |
-| View | Jump to the pane asking for approval | `ctrl+b`, then `o` |
+| View | Switch Windows window | `Alt+Tab` |
 | Menu (hold) | Layer 2 | |
-| LB | Left click | |
-| RB | Right click | |
+
+LT does nothing.
 
 ### Layer 2 (hold Menu)
 
-Mouse, scroll, LB and RB work as in the normal layer. LT and RT do nothing here.
+Mouse, scroll, middle click, LB and RB work as in the normal layer.
 
 | Button | Does | Sends |
 | :--- | :--- | :--- |
-| A | Zoom the pane | `ctrl+b`, then `z` |
-| B | herdr session navigator | `ctrl+b`, then `g` |
+| RT | Copy | `Ctrl+C` |
 | X | Claude Code permission mode | `Shift+Tab` |
 | D-pad ↑ / ↓ | Page up / down | `PageUp` / `PageDown` |
 
-To approve a prompt: View to jump to it, read it, D-pad to pick an option, A.
+To approve a prompt: D-pad to pick an option, A.
 
-No button sends `ctrl+c`, so a stray press never interrupts an agent.
+`Ctrl+C` is only on layer 2 because in a terminal it interrupts the running program, and pressed twice it quits Claude Code.
 
 ## 🔧 Common problems
 
 | Problem | Cause and fix |
 | :--- | :--- |
-| D-pad ↑ moves focus to the tab bar; RT does not switch Chinese / English | • Windows Terminal reads the gamepad itself (Windows 11 controller navigation) on top of the keys AntiMicroX sends<br>• Use WezTerm or `conhost.exe` instead; both work |
-| View does nothing | • herdr's `ctrl+b o` only jumps while a herdr pop-up notification is showing, and pop-ups are off by default<br>• Turn them on in herdr settings (`ctrl+b`, then `s`), notifications → `herdr`; the tab you are looking at never pops up |
-| A `ctrl+b` button does nothing | • The profile releases `ctrl+b`, waits 60 ms, then sends the next key<br>• If your setup needs longer, raise the pause on that button in AntiMicroX |
+| D-pad ↑ moves focus to the tab bar | • Windows Terminal reads the gamepad itself (Windows 11 controller navigation) on top of the keys AntiMicroX sends<br>• Use WezTerm or `conhost.exe` instead; both work |
+| RT or layer-2 RT works in the browser but not in the terminal | • Some terminals copy and paste text only with `Ctrl+Shift+C` / `Ctrl+Shift+V`<br>• Change that button's keys in AntiMicroX, or turn on `Ctrl+C` / `Ctrl+V` in the terminal's settings |
