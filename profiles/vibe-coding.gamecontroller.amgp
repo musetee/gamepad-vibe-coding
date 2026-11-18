@@ -174,7 +174,7 @@
             <button index="3">
                 <actionname>Backspace</actionname>
                 <useturbo>true</useturbo>
-                <turbointerval>50</turbointerval>
+                <turbointerval>100</turbointerval>
                 <slots>
                     <slot>
                         <code>0x1000003</code>
