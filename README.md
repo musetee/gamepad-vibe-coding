@@ -1,5 +1,7 @@
 # 🎮 gamepad-vibe-coding
 
+![A gamepad drives a terminal: left stick starts voice typing, A sends, A approves the edit](assets/demo.svg)
+
 💻 [System requirements](#-system-requirements) · 🧭 [Install](#-install) · 🎯 [Button map](#-button-map) · 🔧 [Common problems](#-common-problems)
 
 An [AntiMicroX](https://github.com/AntiMicroX/antimicrox) profile that lets you drive AI coding agents (Claude Code, Codex) in a terminal with an Xbox-layout gamepad: talk instead of type with Windows voice typing, approve prompts, copy, paste, take screenshots, open, refresh and close browser tabs, and use the mouse, without going back to keyboard and mouse.
