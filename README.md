@@ -25,10 +25,11 @@ It sends only plain keys and mouse buttons, no terminal-multiplexer shortcuts, s
    | Extra button | Copies | Result |
    | :--- | :--- | :--- |
    | Back paddle (right) | Left stick click | Voice typing |
+   | Back paddle (left) | View | Refresh (`F5`) |
    | Small shoulder (left) | Right stick click | `Alt+Tab` |
    | Small shoulder (right) | Menu | Nothing yet |
 
-   Any order works; the profile does not change. The left back paddle is free (copy View if you give View a job later).
+   Any order works; the profile does not change.
 4. Check: in WezTerm, press the left stick: the voice typing bar appears.
 
 ## 🎯 Button map
@@ -40,6 +41,7 @@ It sends only plain keys and mouse buttons, no terminal-multiplexer shortcuts, s
 | Left stick | Move the mouse (speed 125; change it in AntiMicroX → left stick → Mouse Settings) | |
 | Right stick up / down | Scroll | mouse wheel |
 | Right stick click | Switch Windows window | `Alt+Tab` |
+| View | Refresh (browser page) | `F5` |
 | LB | Left click | |
 | RB | Right click | |
 | LT (hold) | Layer 2 | |
@@ -51,7 +53,7 @@ It sends only plain keys and mouse buttons, no terminal-multiplexer shortcuts, s
 | D-pad | Arrow keys | `↑ ↓ ← →` |
 | Left stick click | Voice typing on / off | `Win+H` |
 
-View and Menu do nothing yet.
+Menu does nothing yet.
 
 ### Layer 2 (hold LT)
 

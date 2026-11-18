@@ -189,6 +189,15 @@
                     </slot>
                 </slots>
             </button>
+            <button index="5">
+                <actionname>Refresh: F5</actionname>
+                <slots>
+                    <slot>
+                        <code>0x1000034</code>
+                        <mode>keyboard</mode>
+                    </slot>
+                </slots>
+            </button>
             <button index="9">
                 <actionname>Alt+Tab (Windows)</actionname>
                 <slots>
