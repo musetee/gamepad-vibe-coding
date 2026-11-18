@@ -27,7 +27,7 @@ It sends only plain keys and mouse buttons, no terminal-multiplexer shortcuts, s
    | Back paddle (right) | Left stick click | Voice typing |
    | Back paddle (left) | View | `Alt+Tab` |
    | Small shoulder (left) | Right stick click | Middle click |
-   | Small shoulder (right) | Menu | Hold for layer 2 |
+   | Small shoulder (right) | Menu | Nothing yet |
 
    Any order works; the profile does not change.
 4. Check: in WezTerm, press the left stick: the voice typing bar appears.
@@ -43,6 +43,7 @@ It sends only plain keys and mouse buttons, no terminal-multiplexer shortcuts, s
 | Right stick click | Middle click (open a link in a new browser tab) | |
 | LB | Left click | |
 | RB | Right click | |
+| LT (hold) | Layer 2 | |
 | RT | Paste | `Ctrl+V` |
 | A | Confirm, send | `Enter` |
 | B | Cancel | `Esc` |
@@ -51,21 +52,22 @@ It sends only plain keys and mouse buttons, no terminal-multiplexer shortcuts, s
 | D-pad | Arrow keys | `↑ ↓ ← →` |
 | Left stick click | Voice typing on / off | `Win+H` |
 | View | Switch Windows window | `Alt+Tab` |
-| Menu (hold) | Layer 2 | |
 
-LT does nothing.
+Menu does nothing yet.
 
-### Layer 2 (hold Menu)
+### Layer 2 (hold LT)
 
 Mouse, scroll, middle click, LB and RB work as in the normal layer.
 
 | Button | Does | Sends |
 | :--- | :--- | :--- |
-| RT | Copy | `Ctrl+C` |
+| RT | Copy (so LT + RT = `Ctrl+C`) | `Ctrl+C` |
 | X | Claude Code permission mode | `Shift+Tab` |
 | D-pad ↑ / ↓ | Page up / down | `PageUp` / `PageDown` |
 
 To approve a prompt: D-pad to pick an option, A.
+
+Press LT first, then RT: pressing RT first pastes before the layer switches.
 
 `Ctrl+C` is only on layer 2 because in a terminal it interrupts the running program, and pressed twice it quits Claude Code.
 

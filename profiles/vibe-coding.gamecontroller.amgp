@@ -85,6 +85,11 @@
                 <max_value>32767</max_value>
                 <throttle>positivehalf</throttle>
                 <deadZone>2000</deadZone>
+                <triggerbutton index="2">
+                    <actionname>Hold: layer 2</actionname>
+                    <setselect>2</setselect>
+                    <setselectcondition>while-held</setselectcondition>
+                </triggerbutton>
             </trigger>
             <trigger index="6">
                 <center_value>0</center_value>
@@ -197,11 +202,6 @@
                     </slot>
                 </slots>
             </button>
-            <button index="7">
-                <actionname>Hold: layer 2</actionname>
-                <setselect>2</setselect>
-                <setselectcondition>while-held</setselectcondition>
-            </button>
             <button index="9">
                 <actionname>Middle click</actionname>
                 <slots>
@@ -313,6 +313,11 @@
                 <max_value>32767</max_value>
                 <throttle>positivehalf</throttle>
                 <deadZone>2000</deadZone>
+                <triggerbutton index="2">
+                    <actionname>Hold: layer 2</actionname>
+                    <setselect>1</setselect>
+                    <setselectcondition>while-held</setselectcondition>
+                </triggerbutton>
             </trigger>
             <trigger index="6">
                 <center_value>0</center_value>
@@ -391,11 +396,6 @@
                         <mode>mousebutton</mode>
                     </slot>
                 </slots>
-            </button>
-            <button index="7">
-                <actionname>Hold: layer 2</actionname>
-                <setselect>1</setselect>
-                <setselectcondition>while-held</setselectcondition>
             </button>
         </set>
     </sets>
