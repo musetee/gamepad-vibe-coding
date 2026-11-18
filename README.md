@@ -25,11 +25,10 @@ It sends only plain keys and mouse buttons, no terminal-multiplexer shortcuts, s
    | Extra button | Copies | Result |
    | :--- | :--- | :--- |
    | Back paddle (right) | Left stick click | Voice typing |
-   | Back paddle (left) | View | Middle click |
    | Small shoulder (left) | Right stick click | `Alt+Tab` |
    | Small shoulder (right) | Menu | Nothing yet |
 
-   Any order works; the profile does not change.
+   Any order works; the profile does not change. The left back paddle is free (copy View if you give View a job later).
 4. Check: in WezTerm, press the left stick: the voice typing bar appears.
 
 ## 🎯 Button map
@@ -51,9 +50,8 @@ It sends only plain keys and mouse buttons, no terminal-multiplexer shortcuts, s
 | Y | Screenshot | `Win+Shift+S` |
 | D-pad | Arrow keys | `↑ ↓ ← →` |
 | Left stick click | Voice typing on / off | `Win+H` |
-| View | Middle click (open a link in a new browser tab) | |
 
-Menu does nothing yet.
+View and Menu do nothing yet.
 
 ### Layer 2 (hold LT)
 
@@ -62,6 +60,7 @@ Mouse, scroll, LB and RB work as in the normal layer.
 | Button | Does | Sends |
 | :--- | :--- | :--- |
 | RT | Copy (so LT + RT = `Ctrl+C`) | `Ctrl+C` |
+| Right stick click | Middle click (open a link in a new browser tab) | |
 | X | Claude Code permission mode | `Shift+Tab` |
 | D-pad ↑ / ↓ | Page up / down | `PageUp` / `PageDown` |
 

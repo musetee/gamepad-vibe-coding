@@ -189,15 +189,6 @@
                     </slot>
                 </slots>
             </button>
-            <button index="5">
-                <actionname>Middle click</actionname>
-                <slots>
-                    <slot>
-                        <code>2</code>
-                        <mode>mousebutton</mode>
-                    </slot>
-                </slots>
-            </button>
             <button index="9">
                 <actionname>Alt+Tab (Windows)</actionname>
                 <slots>
@@ -384,6 +375,15 @@
                 <slots>
                     <slot>
                         <code>3</code>
+                        <mode>mousebutton</mode>
+                    </slot>
+                </slots>
+            </button>
+            <button index="9">
+                <actionname>Middle click</actionname>
+                <slots>
+                    <slot>
+                        <code>2</code>
                         <mode>mousebutton</mode>
                     </slot>
                 </slots>
