@@ -48,7 +48,7 @@ It sends only plain keys and mouse buttons, no terminal-multiplexer shortcuts, s
 | RT | Paste | `Ctrl+V` |
 | A | Confirm, send | `Enter` |
 | B | Cancel | `Esc` |
-| X | Delete a character | `Backspace` |
+| X | Delete a character; hold to keep deleting (turbo, 10 per second) | `Backspace` |
 | Y | Screenshot | `Win+Shift+S` |
 | D-pad | Arrow keys | `↑ ↓ ← →` |
 | Left stick click | Voice typing on / off | `Win+H` |
