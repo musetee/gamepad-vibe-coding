@@ -113,6 +113,8 @@
             </trigger>
             <dpad index="1">
                 <dpadbutton index="1">
+                    <useturbo>true</useturbo>
+                    <turbointerval>100</turbointerval>
                     <slots>
                         <slot>
                             <code>0x1000013</code>
@@ -121,6 +123,8 @@
                     </slots>
                 </dpadbutton>
                 <dpadbutton index="2">
+                    <useturbo>true</useturbo>
+                    <turbointerval>100</turbointerval>
                     <slots>
                         <slot>
                             <code>0x1000014</code>
@@ -129,6 +133,8 @@
                     </slots>
                 </dpadbutton>
                 <dpadbutton index="4">
+                    <useturbo>true</useturbo>
+                    <turbointerval>100</turbointerval>
                     <slots>
                         <slot>
                             <code>0x1000015</code>
@@ -137,6 +143,8 @@
                     </slots>
                 </dpadbutton>
                 <dpadbutton index="8">
+                    <useturbo>true</useturbo>
+                    <turbointerval>100</turbointerval>
                     <slots>
                         <slot>
                             <code>0x1000012</code>
@@ -166,7 +174,7 @@
             <button index="3">
                 <actionname>Backspace</actionname>
                 <useturbo>true</useturbo>
-                <turbointerval>100</turbointerval>
+                <turbointerval>50</turbointerval>
                 <slots>
                     <slot>
                         <code>0x1000003</code>
