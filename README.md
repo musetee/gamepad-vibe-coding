@@ -64,6 +64,7 @@ Mouse, scroll and RB work as in the normal layer.
 | RT | Copy (so LT + RT = `Ctrl+C`) | `Ctrl+C` |
 | LB | Open the link under the mouse (terminal: in the browser; browser: in a new tab) | `Ctrl` + left click |
 | Right stick click | Middle click (open a link in a new browser tab) | |
+| B | Close the browser tab | `Ctrl+W` |
 | X | Claude Code permission mode | `Shift+Tab` |
 | D-pad ↑ / ↓ | Page up / down | `PageUp` / `PageDown` |
 

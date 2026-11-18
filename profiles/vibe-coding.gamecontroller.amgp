@@ -367,6 +367,19 @@
                     </slots>
                 </dpadbutton>
             </dpad>
+            <button index="2">
+                <actionname>Close tab: Ctrl+W</actionname>
+                <slots>
+                    <slot>
+                        <code>0x1000021</code>
+                        <mode>keyboard</mode>
+                    </slot>
+                    <slot>
+                        <code>0x57</code>
+                        <mode>keyboard</mode>
+                    </slot>
+                </slots>
+            </button>
             <button index="3">
                 <actionname>Shift+Tab (Claude mode)</actionname>
                 <slots>
