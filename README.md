@@ -57,11 +57,12 @@ Menu does nothing yet.
 
 ### Layer 2 (hold LT)
 
-Mouse, scroll, LB and RB work as in the normal layer.
+Mouse, scroll and RB work as in the normal layer.
 
 | Button | Does | Sends |
 | :--- | :--- | :--- |
 | RT | Copy (so LT + RT = `Ctrl+C`) | `Ctrl+C` |
+| LB | Open the link under the mouse (terminal: in the browser; browser: in a new tab) | `Ctrl` + left click |
 | Right stick click | Middle click (open a link in a new browser tab) | |
 | X | Claude Code permission mode | `Shift+Tab` |
 | D-pad ↑ / ↓ | Page up / down | `PageUp` / `PageDown` |
