@@ -25,8 +25,8 @@ It sends only plain keys and mouse buttons, no terminal-multiplexer shortcuts, s
    | Extra button | Copies | Result |
    | :--- | :--- | :--- |
    | Back paddle (right) | Left stick click | Voice typing |
-   | Back paddle (left) | View | `Alt+Tab` |
-   | Small shoulder (left) | Right stick click | Middle click |
+   | Back paddle (left) | View | Middle click |
+   | Small shoulder (left) | Right stick click | `Alt+Tab` |
    | Small shoulder (right) | Menu | Nothing yet |
 
    Any order works; the profile does not change.
@@ -40,7 +40,7 @@ It sends only plain keys and mouse buttons, no terminal-multiplexer shortcuts, s
 | :--- | :--- | :--- |
 | Left stick | Move the mouse (speed 125; change it in AntiMicroX → left stick → Mouse Settings) | |
 | Right stick up / down | Scroll | mouse wheel |
-| Right stick click | Middle click (open a link in a new browser tab) | |
+| Right stick click | Switch Windows window | `Alt+Tab` |
 | LB | Left click | |
 | RB | Right click | |
 | LT (hold) | Layer 2 | |
@@ -51,13 +51,13 @@ It sends only plain keys and mouse buttons, no terminal-multiplexer shortcuts, s
 | Y | Screenshot | `Win+Shift+S` |
 | D-pad | Arrow keys | `↑ ↓ ← →` |
 | Left stick click | Voice typing on / off | `Win+H` |
-| View | Switch Windows window | `Alt+Tab` |
+| View | Middle click (open a link in a new browser tab) | |
 
 Menu does nothing yet.
 
 ### Layer 2 (hold LT)
 
-Mouse, scroll, middle click, LB and RB work as in the normal layer.
+Mouse, scroll, LB and RB work as in the normal layer.
 
 | Button | Does | Sends |
 | :--- | :--- | :--- |
