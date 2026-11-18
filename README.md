@@ -39,7 +39,7 @@ It uses only herdr's default shortcuts, so it also works when you attach to anot
 
 | Button | Does | Sends |
 | :--- | :--- | :--- |
-| Left stick | Move the mouse (speed 100; change it in AntiMicroX → left stick → Mouse Settings) | |
+| Left stick | Move the mouse (speed 125; change it in AntiMicroX → left stick → Mouse Settings) | |
 | Right stick up / down | Scroll | mouse wheel |
 | LT | herdr navigate mode: D-pad ↑↓ workspace, ←→ pane | `ctrl+b`, then `w` |
 | RT | Switch Chinese / English | `Shift` |
