@@ -2,7 +2,7 @@
 
 💻 [System requirements](#-system-requirements) · 🧭 [Install](#-install) · 🎯 [Button map](#-button-map) · 🔧 [Common problems](#-common-problems)
 
-An [AntiMicroX](https://github.com/AntiMicroX/antimicrox) profile that lets you drive AI coding agents (Claude Code, Codex) in a terminal with an Xbox-layout gamepad: talk instead of type with Windows voice typing, approve prompts, copy, paste, take screenshots, and use the mouse, without going back to keyboard and mouse.
+An [AntiMicroX](https://github.com/AntiMicroX/antimicrox) profile that lets you drive AI coding agents (Claude Code, Codex) in a terminal with an Xbox-layout gamepad: talk instead of type with Windows voice typing, approve prompts, copy, paste, take screenshots, open, refresh and close browser tabs, and use the mouse, without going back to keyboard and mouse.
 
 It sends only plain keys and mouse buttons, no terminal-multiplexer shortcuts, so it works in any terminal or app.
 
@@ -74,9 +74,12 @@ Press LT first, then RT: pressing RT first pastes before the layer switches.
 
 `Ctrl+C` is only on layer 2 because in a terminal it interrupts the running program, and pressed twice it quits Claude Code.
 
+In a terminal, `Ctrl+W` (LT + B) does not close anything: it deletes the word before the cursor.
+
 ## 🔧 Common problems
 
 | Problem | Cause and fix |
 | :--- | :--- |
 | D-pad ↑ moves focus to the tab bar | • Windows Terminal reads the gamepad itself (Windows 11 controller navigation) on top of the keys AntiMicroX sends<br>• Use WezTerm or `conhost.exe` instead; both work |
+| Holding X or the D-pad acts only once | • Windows repeats a held key only for a real keyboard; keys AntiMicroX sends are pressed once<br>• So X and the D-pad use AntiMicroX turbo: they press again every 100 ms while held<br>• To change the speed: AntiMicroX → that button → Turbo interval. Below about 70 ms a short tap can act twice |
 | RT or layer-2 RT works in the browser but not in the terminal | • Some terminals copy and paste text only with `Ctrl+Shift+C` / `Ctrl+Shift+V`<br>• Change that button's keys in AntiMicroX, or turn on `Ctrl+C` / `Ctrl+V` in the terminal's settings |
