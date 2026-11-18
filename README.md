@@ -39,10 +39,10 @@ It uses only herdr's default shortcuts, so it also works when you attach to anot
 
 | Button | Does | Sends |
 | :--- | :--- | :--- |
-| Left stick | Move the mouse | |
+| Left stick | Move the mouse (speed 100; change it in AntiMicroX → left stick → Mouse Settings) | |
 | Right stick up / down | Scroll | mouse wheel |
-| LT | Left click | |
-| RT | Right click | |
+| LT | herdr navigate mode: D-pad ↑↓ workspace, ←→ pane | `ctrl+b`, then `w` |
+| RT | Switch Chinese / English | `Shift` |
 | A | Confirm, send | `Enter` |
 | B | Cancel | `Esc` |
 | X | Delete a character | `Backspace` |
@@ -52,12 +52,12 @@ It uses only herdr's default shortcuts, so it also works when you attach to anot
 | Right stick click | Switch Windows window | `Alt+Tab` |
 | View | Jump to the pane asking for approval | `ctrl+b`, then `o` |
 | Menu (hold) | Layer 2 | |
-| LB | herdr navigate mode: D-pad ↑↓ workspace, ←→ pane | `ctrl+b`, then `w` |
-| RB | Switch Chinese / English | `Shift` |
+| LB | Left click | |
+| RB | Right click | |
 
 ### Layer 2 (hold Menu)
 
-Mouse, scroll, LT and RT work as in the normal layer.
+Mouse, scroll, LB and RB work as in the normal layer. LT and RT do nothing here.
 
 | Button | Does | Sends |
 | :--- | :--- | :--- |
@@ -74,6 +74,6 @@ No button sends `ctrl+c`, so a stray press never interrupts an agent.
 
 | Problem | Cause and fix |
 | :--- | :--- |
-| D-pad ↑ moves focus to the tab bar; RB does not switch Chinese / English | • Windows Terminal reads the gamepad itself (Windows 11 controller navigation) on top of the keys AntiMicroX sends<br>• Use WezTerm or `conhost.exe` instead; both work |
+| D-pad ↑ moves focus to the tab bar; RT does not switch Chinese / English | • Windows Terminal reads the gamepad itself (Windows 11 controller navigation) on top of the keys AntiMicroX sends<br>• Use WezTerm or `conhost.exe` instead; both work |
 | View does nothing | • herdr's `ctrl+b o` only jumps while a herdr pop-up notification is showing, and pop-ups are off by default<br>• Turn them on in herdr settings (`ctrl+b`, then `s`), notifications → `herdr`; the tab you are looking at never pops up |
 | A `ctrl+b` button does nothing | • The profile releases `ctrl+b`, waits 60 ms, then sends the next key<br>• If your setup needs longer, raise the pause on that button in AntiMicroX |
