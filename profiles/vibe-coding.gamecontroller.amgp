@@ -165,7 +165,7 @@
             </button>
             <button index="3">
                 <actionname>Backspace</actionname>
-                <turbo>true</turbo>
+                <useturbo>true</useturbo>
                 <turbointerval>100</turbointerval>
                 <slots>
                     <slot>
