@@ -8,7 +8,7 @@
 
 💻 [System requirements](#-system-requirements) · 🧭 [Install](#-install) · 🎯 [Button map](#-button-map) · 🔧 [Common problems](#-common-problems)
 
-An [AntiMicroX](https://github.com/AntiMicroX/antimicrox) profile that lets you drive AI coding agents (Claude Code, Codex) in a terminal with an Xbox-layout gamepad: talk instead of type with Windows voice typing, approve prompts, copy, paste, take screenshots, open, refresh and close browser tabs, and use the mouse, without going back to keyboard and mouse.
+An [AntiMicroX](https://github.com/AntiMicroX/antimicrox) profile that lets you drive AI coding agents (Claude Code, Codex) in a terminal with an Xbox-layout gamepad: talk instead of type with Windows voice typing, approve prompts, copy, paste, take screenshots, open, refresh and close browser tabs, zoom web pages, and use the mouse, without going back to keyboard and mouse.
 
 It sends only plain keys and mouse buttons, no terminal-multiplexer shortcuts, so it works in any terminal or app.
 
@@ -46,6 +46,7 @@ It sends only plain keys and mouse buttons, no terminal-multiplexer shortcuts, s
 | :--- | :--- | :--- |
 | Left stick | Move the mouse (speed 125; change it in AntiMicroX → left stick → Mouse Settings) | |
 | Right stick up / down | Scroll | mouse wheel |
+| Right stick ← / → | Scroll sideways | horizontal mouse wheel |
 | Right stick click | Switch Windows window | `Alt+Tab` |
 | View | Refresh (browser page) | `F5` |
 | LB | Left click | |
@@ -61,18 +62,23 @@ It sends only plain keys and mouse buttons, no terminal-multiplexer shortcuts, s
 
 Menu does nothing yet.
 
+The right stick is four-way on both layers (AntiMicroX → right stick → Stick Mode), so a diagonal push does only one thing.
+
 ### Layer 2 (hold LT)
 
-Mouse, scroll and RB work as in the normal layer.
+Mouse and RB work as in the normal layer.
 
 | Button | Does | Sends |
 | :--- | :--- | :--- |
 | RT | Copy (so LT + RT = `Ctrl+C`) | `Ctrl+C` |
 | LB | Open the link under the mouse (terminal: in the browser; browser: in a new tab) | `Ctrl` + left click |
-| Right stick click | Middle click (open a link in a new browser tab) | |
+| Right stick up / down | Zoom the web page in / out | `Ctrl` + mouse wheel |
+| Right stick ← / → | Previous / next browser tab | `Ctrl+Shift+Tab` / `Ctrl+Tab` |
+| Right stick click | Reset zoom to 100% | `Ctrl+0` |
 | B | Close the browser tab | `Ctrl+W` |
 | X | Claude Code permission mode | `Shift+Tab` |
 | D-pad ↑ / ↓ | Page up / down | `PageUp` / `PageDown` |
+| D-pad ← / → | Browser back / forward | `Alt+←` / `Alt+→` |
 
 To approve a prompt: D-pad to pick an option, A.
 
