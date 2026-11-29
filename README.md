@@ -1,5 +1,9 @@
 # 🎮 gamepad-vibe-coding
 
+> [!TIP]
+> **[🎮 Open Pad Studio — Gamepad Profile Editor](https://musetee.github.io/gamepad-vibe-coding/)**
+> Customize button mappings in your browser and import or export AntiMicroX profiles.
+
 ![A gamepad drives a terminal: left stick starts voice typing, A sends, A approves the edit](assets/demo.svg)
 
 💻 [System requirements](#-system-requirements) · 🧭 [Install](#-install) · 🎯 [Button map](#-button-map) · 🔧 [Common problems](#-common-problems)
