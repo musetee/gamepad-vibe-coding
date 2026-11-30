@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pad Studio · 手柄键位编辑器</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101518;color:#edf2ef;font:16px/1.55 "IBM Plex Mono",system-ui,sans-serif}header,main{max-width:1120px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #394144;gap:16px;flex-wrap:wrap}strong{letter-spacing:.1em}.mark{display:inline-grid;place-items:center;background:#bcf672;color:#131c16;border-radius:8px;width:36px;height:36px;margin-right:10px}button,select,input{font:inherit;color:inherit;background:#252e32;border:1px solid #475257;border-radius:6px;padding:9px 14px}button,select{cursor:pointer}button:hover{border-color:#bcf672}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #bcf672}.accent{background:#bcf672;color:#152011;border-color:#bcf672}h1{font-size:clamp(32px,5vw,60px);margin:26px 0 0}p,small{color:#b4bfc2}section{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;margin-top:22px}article,aside{padding:22px;background:#192024;border:1px solid #343e42;border-radius:13px}aside{align-self:start;position:sticky;top:16px}h2{margin:0 0 16px;font-size:22px}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tile{text-align:left;overflow:hidden;padding:12px}.tile small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tile[aria-pressed=true]{border-color:#b4f477;background:#27362b}.field{display:block;margin:20px 0 6px}aside input,aside select{width:100%}#notice{min-height:1.5em;color:#bef17f}@media(max-width:720px){section{grid-template-columns:1fr}aside{position:static}main,header{padding:16px}#grid{grid-template-columns:repeat(2,1fr)}}
+button:disabled{opacity:.45;cursor:default}#record[aria-pressed=true]{border-color:#bcf672}#preview{color:#def8bd}
+.map-help{margin:0 0 16px}.map-scroll{overflow-x:auto}.pad-map{width:100%;min-width:326px;aspect-ratio:3/2;position:relative}.pad-map svg{width:100%;height:100%;display:block}.pad-key{position:absolute;transform:translate(-50%,-50%);padding:0;display:grid;place-items:center;width:7%;height:10.5%;min-width:24px;min-height:24px;border-radius:50%;background:#192126;color:#f2f6f4;border:1px solid #89979c;font:600 clamp(12px,1.4vw,17px)/1 system-ui}.pad-key.shoulder{width:16%;border-radius:12px}.pad-key.small{width:5.7%;height:8.55%}.pad-key.face{color:var(--ink)}.pad-key[aria-pressed=true]{background:#c3f68a;color:#172018;border:2px solid #fff;box-shadow:0 0 0 3px #202827}.pad-key:focus-visible{z-index:1;outline-offset:3px}details{margin-top:14px;border-top:1px solid #394144}summary{padding:16px 0;cursor:pointer}article{min-width:0}@media(max-width:410px){article{padding:10px}main{padding:8px}}
+.gh{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:#f2f6f4;color:#101518;border:2px solid #bcf672;font-weight:700;text-decoration:none;box-shadow:0 0 0 3px rgba(188,246,114,.25);transition:transform .15s,box-shadow .15s}.gh:hover{transform:translateY(-1px);box-shadow:0 0 0 5px rgba(188,246,114,.4)}.gh:focus-visible{outline:2px solid #bcf672;outline-offset:3px}.gh svg{width:20px;height:20px;flex:none}
+</style>
+<header><strong><span class="mark">✚</span> PAD STUDIO</strong><div><a class="gh" href="https://github.com/musetee/gamepad-vibe-coding" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span data-en="GitHub · Like it? Give it a ⭐">GitHub · 喜欢请点星 ⭐</span></a> <a href="shortcuts.html" style="color:#bcf672" data-en="Shortcut guide (Chinese)">快捷键说明</a> <select id="language" aria-label="界面语言 / Interface language"><option value="zh">中文</option><option value="en">English</option></select> <button id="imp" data-en="Import profile">导入配置</button> <button class="accent" id="exp" data-en="Export .amgp">导出 .amgp</button><input hidden type="file" id="file" accept=".amgp,.xml"></div></header>
+<main><h1 data-en="Gamepad binding editor">手柄键位编辑器</h1><p data-en="Choose a gamepad control and assign a shortcut or mouse action. Export the profile and load it in AntiMicroX.">选择手柄按键，设置快捷键或鼠标动作。导出配置后，在 AntiMicroX 中加载使用。</p><label><span data-en="Mapping layer">映射层</span> <select id="layer"></select></label>
+<section><article><h2 data-en="Xbox controls">Xbox 键位</h2><p class="map-help" data-en="Select a control on the diagram. Stick arrows select a direction. The center selects the stick click.">点手柄上的键来配置。摇杆周围的箭头对应推动方向，中心对应按下摇杆。</p>
+<div class="map-scroll"><div class="pad-map">
+<svg aria-hidden="true" viewBox="0 0 600 400" width="600" height="400">
+<defs><linearGradient id="shell" x2=".3" y2="1"><stop stop-color="#49585e"/><stop offset="1" stop-color="#273034"/></linearGradient></defs>
+<path fill="url(#shell)" stroke="#77868a" stroke-width="2" d="M152 83 Q135 68 112 86 C72 108 43 200 24 309 C14 375 42 395 78 371 L159 301 Q177 289 205 294 Q300 316 395 294 Q423 289 441 301 L522 371 C558 395 586 375 576 309 C557 200 528 108 488 86 Q465 68 448 83 Q300 106 152 83Z"/>
+<g fill="#172024" stroke="#67777b" stroke-width="2"><circle cx="143" cy="155" r="56"/><circle cx="378" cy="240" r="56"/><circle cx="220" cy="245" r="47"/></g>
+</svg><div id="mapControls"></div></div></div>
+<details id="keyList"><summary data-en="All controls and bindings">查看全部键位及绑定</summary><div id="grid"></div></details></article><aside><h2 id="title"></h2><p id="current"></p><label class="field" for="action" data-en="New action">新动作</label><select id="action"><option value="keyboard" data-en="Keyboard shortcut">键盘快捷键</option><option value="1" data-en="Left click">鼠标左键</option><option value="3" data-en="Right click">鼠标右键</option><option value="4" data-en="Scroll up">滚轮向上</option><option value="5" data-en="Scroll down">滚轮向下</option><option value="clear" data-en="Clear binding">清除绑定</option></select><div id="keyboardTools"><label class="field" for="presetKey" data-en="Choose by action">按用途选择</label><select id="presetKey"><option value="" data-en="Choose a common action…">选择常用动作…</option></select><p data-en="Or click Record, then press your shortcut.">或点击录制，再按想用的快捷键。</p><button id="record" aria-pressed="false">录制快捷键</button></div><p id="preview" aria-live="polite"></p><p><button id="apply" class="accent" data-en="Apply to this control">应用到此键位</button></p><div role="status" id="notice"></div></aside></section></main>
+<script type="text/plain" id="preset"><?xml version="1.0" encoding="UTF-8"?>
+<gamecontroller configversion="19" appversion="3.2.3">
+    <sdlname>Xbox Controller</sdlname>
+    <stickAxisAssociation index="2" xAxis="3" yAxis="4" />
+    <stickAxisAssociation index="1" xAxis="1" yAxis="2" />
+    <vdpadButtonAssociations index="1">
+        <vdpadButtonAssociation axis="0" button="12" direction="1" />
+        <vdpadButtonAssociation axis="0" button="13" direction="4" />
+        <vdpadButtonAssociation axis="0" button="14" direction="8" />
+        <vdpadButtonAssociation axis="0" button="15" direction="2" />
+    </vdpadButtonAssociations>
+    <names>
+        <controlstickname index="1">Mouse</controlstickname>
+        <controlstickname index="2">Scroll</controlstickname>
+    </names>
+    <keyPressTime>50</keyPressTime>
+    <sets>
+        <set index="1">
+            <stick index="1">
+                <deadZone>6000</deadZone>
+                <diagonalRange>65</diagonalRange>
+                <stickbutton index="1">
+                    <mousespeedx>125</mousespeedx>
+                    <mousespeedy>125</mousespeedy>
+                    <slots>
+                        <slot>
+                            <code>1</code>
+                            <mode>mousemovement</mode>
+                        </slot>
+                    </slots>
+                </stickbutton>
+                <stickbutton index="3">
+                    <mousespeedx>125</mousespeedx>
+                    <mousespeedy>125</mousespeedy>
+                    <slots>
+                        <slot>
+                            <code>4</code>
+                            <mode>mousemovement</mode>
+                        </slot>
+                    </slots>
+                </stickbutton>
+                <stickbutton index="5">
+                    <mousespeedx>125</mousespeedx>
+                    <mousespeedy>125</mousespeedy>
+                    <slots>
+                        <slot>
+                            <code>2</code>
+                            <mode>mousemovement</mode>
+                        </slot>
+                    </slots>
+                </stickbutton>
+                <stickbutton index="7">
+                    <mousespeedx>125</mousespeedx>
+                    <mousespeedy>125</mousespeedy>
+                    <slots>
+                        <slot>
+                            <code>3</code>
+                            <mode>mousemovement</mode>
+                        </slot>
+                    </slots>
+                </stickbutton>
+            </stick>
+            <stick index="2">
+                <deadZone>8000</deadZone>
+                <mode>four-way</mode>
+                <stickbutton index="1">
+                    <slots>
+                        <slot>
+                            <code>4</code>
+                            <mode>mousebutton</mode>
+                        </slot>
+                    </slots>
+                </stickbutton>
+                <stickbutton index="5">
+                    <slots>
+                        <slot>
+                            <code>5</code>
+                            <mode>mousebutton</mode>
+                        </slot>
+                    </slots>
+                </stickbutton>
+                <stickbutton index="3">
+                    <actionname>Scroll right</actionname>
+                    <slots>
+                        <slot>
+                            <code>7</code>
+                            <mode>mousebutton</mode>
+                        </slot>
+                    </slots>
+                </stickbutton>
+                <stickbutton index="7">
+                    <actionname>Scroll left</actionname>
+                    <slots>
+                        <slot>
+                            <code>6</code>
+                            <mode>mousebutton</mode>
+                        </slot>
+                    </slots>
+                </stickbutton>
+            </stick>
+            <trigger index="5">
+                <center_value>0</center_value>
+                <min_value>-32767</min_value>
+                <max_value>32767</max_value>
+                <throttle>positivehalf</throttle>
+                <deadZone>2000</deadZone>
+                <triggerbutton index="2">
+                    <actionname>Hold: layer 2</actionname>
+                    <setselect>2</setselect>
+                    <setselectcondition>while-held</setselectcondition>
+                </triggerbutton>
+            </trigger>
+            <trigger index="6">
+                <center_value>0</center_value>
+                <min_value>-32767</min_value>
+                <max_value>32767</max_value>
+                <throttle>positivehalf</throttle>
+                <deadZone>2000</deadZone>
+                <triggerbutton index="2">
+                    <actionname>Paste: Ctrl+V</actionname>
+                    <slots>
+                        <slot>
+                            <code>0x1000021</code>
+                            <mode>keyboard</mode>
+                        </slot>
+                        <slot>
+                            <code>0x56</code>
+                            <mode>keyboard</mode>
+                        </slot>
+                    </slots>
+                </triggerbutton>
+            </trigger>
+            <dpad index="1">
+                <dpadbutton index="1">
+                    <useturbo>true</useturbo>
+                    <turbointerval>100</turbointerval>
+                    <slots>
+                        <slot>
+                            <code>0x1000013</code>
+                            <mode>keyboard</mode>
+                        </slot>
+                    </slots>
+                </dpadbutton>
+                <dpadbutton index="2">
+                    <useturbo>true</useturbo>
+                    <turbointerval>100</turbointerval>
+                    <slots>
+                        <slot>
+                            <code>0x1000014</code>
+                            <mode>keyboard</mode>
+                        </slot>
+                    </slots>
+                </dpadbutton>
+                <dpadbutton index="4">
+                    <useturbo>true</useturbo>
+                    <turbointerval>100</turbointerval>
+                    <slots>
+                        <slot>
+                            <code>0x1000015</code>
+                            <mode>keyboard</mode>
+                        </slot>
+                    </slots>
+                </dpadbutton>
+                <dpadbutton index="8">
+                    <useturbo>true</useturbo>
+                    <turbointerval>100</turbointerval>
+                    <slots>
+                        <slot>
+                            <code>0x1000012</code>
+                            <mode>keyboard</mode>
+                        </slot>
+                    </slots>
+                </dpadbutton>
+            </dpad>
+            <button index="1">
+                <actionname>Enter</actionname>
+                <slots>
+                    <slot>
+                        <code>0x1000004</code>
+                        <mode>keyboard</mode>
+                    </slot>
+                </slots>
+            </button>
+            <button index="2">
+                <actionname>Esc</actionname>
+                <slots>
+                    <slot>
+                        <code>0x1000000</code>
+                        <mode>keyboard</mode>
+                    </slot>
+                </slots>
+            </button>
+            <button index="3">
+                <actionname>Backspace</actionname>
+                <useturbo>true</useturbo>
+                <turbointerval>100</turbointerval>
+                <slots>
+                    <slot>
+                        <code>0x1000003</code>
+                        <mode>keyboard</mode>
+                    </slot>
+                </slots>
+            </button>
+            <button index="4">
+                <actionname>Screenshot: Win+Shift+S</actionname>
+                <slots>
+                    <slot>
+                        <code>0x1000022</code>
+                        <mode>keyboard</mode>
+                    </slot>
+                    <slot>
+                        <code>0x1000020</code>
+                        <mode>keyboard</mode>
+                    </slot>
+                    <slot>
+                        <code>0x53</code>
+                        <mode>keyboard</mode>
+                    </slot>
+                </slots>
+            </button>
+            <button index="5">
+                <actionname>Refresh: F5</actionname>
+                <slots>
+                    <slot>
+                        <code>0x1000034</code>
+                        <mode>keyboard</mode>
+                    </slot>
+                </slots>
+            </button>
+            <button index="9">
+                <actionname>Alt+Tab (Windows)</actionname>
+                <slots>
+                    <slot>
+                        <code>0x1000023</code>
+                        <mode>keyboard</mode>
+                    </slot>
+                    <slot>
+                        <code>0x1000001</code>
+                        <mode>keyboard</mode>
+                    </slot>
+                </slots>
+            </button>
+            <button index="8">
+                <actionname>Voice: Win+H</actionname>
+                <slots>
+                    <slot>
+                        <code>0x1000022</code>
+                        <mode>keyboard</mode>
+                    </slot>
+                    <slot>
+                        <code>0x48</code>
+                        <mode>keyboard</mode>
+                    </slot>
+                </slots>
+            </button>
+            <button index="10">
+                <actionname>Left click</actionname>
+                <slots>
+                    <slot>
+                        <code>1</code>
+                        <mode>mousebutton</mode>
+                    </slot>
+                </slots>
+            </button>
+            <button index="11">
+                <actionname>Right click</actionname>
+                <slots>
+                    <slot>
+                        <code>3</code>
+                        <mode>mousebutton</mode>
+                    </slot>
+                </slots>
+            </button>
+        </set>
+        <set index="2">
+            <stick index="1">
+                <deadZone>6000</deadZone>
+                <diagonalRange>65</diagonalRange>
+                <stickbutton index="1">
+                    <mousespeedx>125</mousespeedx>
+                    <mousespeedy>125</mousespeedy>
+                    <slots>
+                        <slot>
+                            <code>1</code>
+                            <mode>mousemovement</mode>
+                        </slot>
+                    </slots>
+                </stickbutton>
+                <stickbutton index="3">
+                    <mousespeedx>125</mousespeedx>
+                    <mousespeedy>125</mousespeedy>
+                    <slots>
+                        <slot>
+                            <code>4</code>
+                            <mode>mousemovement</mode>
+                        </slot>
+                    </slots>
+                </stickbutton>
+                <stickbutton index="5">
+                    <mousespeedx>125</mousespeedx>
+                    <mousespeedy>125</mousespeedy>
+                    <slots>
+                        <slot>
+                            <code>2</code>
+                            <mode>mousemovement</mode>
+                        </slot>
+                    </slots>
+                </stickbutton>
+                <stickbutton index="7">
+                    <mousespeedx>125</mousespeedx>
+                    <mousespeedy>125</mousespeedy>
+                    <slots>
+                        <slot>
+                            <code>3</code>
+                            <mode>mousemovement</mode>
+                        </slot>
+                    </slots>
+                </stickbutton>
+            </stick>
+            <stick index="2">
+                <deadZone>8000</deadZone>
+                <mode>four-way</mode>
+                <stickbutton index="1">
+                    <actionname>Zoom in: Ctrl+wheel up</actionname>
+                    <slots>
+                        <slot>
+                            <code>0x1000021</code>
+                            <mode>keyboard</mode>
+                        </slot>
+                        <slot>
+                            <code>4</code>
+                            <mode>mousebutton</mode>
+                        </slot>
+                    </slots>
+                </stickbutton>
+                <stickbutton index="5">
+                    <actionname>Zoom out: Ctrl+wheel down</actionname>
+                    <slots>
+                        <slot>
+                            <code>0x1000021</code>
+                            <mode>keyboard</mode>
+                        </slot>
+                        <slot>
+                            <code>5</code>
+                            <mode>mousebutton</mode>
+                        </slot>
+                    </slots>
+                </stickbutton>
+                <stickbutton index="3">
+                    <actionname>Next tab: Ctrl+Tab</actionname>
+                    <slots>
+                        <slot>
+                            <code>0x1000021</code>
+                            <mode>keyboard</mode>
+                        </slot>
+                        <slot>
+                            <code>0x1000001</code>
+                            <mode>keyboard</mode>
+                        </slot>
+                    </slots>
+                </stickbutton>
+                <stickbutton index="7">
+                    <actionname>Previous tab: Ctrl+Shift+Tab</actionname>
+                    <slots>
+                        <slot>
+                            <code>0x1000021</code>
+                            <mode>keyboard</mode>
+                        </slot>
+                        <slot>
+                            <code>0x1000020</code>
+                            <mode>keyboard</mode>
+                        </slot>
+                        <slot>
+                            <code>0x1000001</code>
+                            <mode>keyboard</mode>
+                        </slot>
+                    </slots>
+                </stickbutton>
+            </stick>
+            <trigger index="5">
+                <center_value>0</center_value>
+                <min_value>-32767</min_value>
+                <max_value>32767</max_value>
+                <throttle>positivehalf</throttle>
+                <deadZone>2000</deadZone>
+                <triggerbutton index="2">
+                    <actionname>Hold: layer 2</actionname>
+                    <setselect>1</setselect>
+                    <setselectcondition>while-held</setselectcondition>
+                </triggerbutton>
+            </trigger>
+            <trigger index="6">
+                <center_value>0</center_value>
+                <min_value>-32767</min_value>
+                <max_value>32767</max_value>
+                <throttle>positivehalf</throttle>
+                <deadZone>2000</deadZone>
+                <triggerbutton index="2">
+                    <actionname>Copy: Ctrl+C</actionname>
+                    <slots>
+                        <slot>
+                            <code>0x1000021</code>
+                            <mode>keyboard</mode>
+                        </slot>
+                        <slot>
+                            <code>0x43</code>
+                            <mode>keyboard</mode>
+                        </slot>
+                    </slots>
+                </triggerbutton>
+            </trigger>
+            <dpad index="1">
+                <dpadbutton index="1">
+                    <slots>
+                        <slot>
+                            <code>0x1000016</code>
+                            <mode>keyboard</mode>
+                        </slot>
+                    </slots>
+                </dpadbutton>
+                <dpadbutton index="2">
+                    <actionname>Browser forward: Alt+Right</actionname>
+                    <slots>
+                        <slot>
+                            <code>0x1000023</code>
+                            <mode>keyboard</mode>
+                        </slot>
+                        <slot>
+                            <code>0x1000014</code>
+                            <mode>keyboard</mode>
+                        </slot>
+                    </slots>
+                </dpadbutton>
+                <dpadbutton index="4">
+                    <slots>
+                        <slot>
+                            <code>0x1000017</code>
+                            <mode>keyboard</mode>
+                        </slot>
+                    </slots>
+                </dpadbutton>
+                <dpadbutton index="8">
+                    <actionname>Browser back: Alt+Left</actionname>
+                    <slots>
+                        <slot>
+                            <code>0x1000023</code>
+                            <mode>keyboard</mode>
+                        </slot>
+                        <slot>
+                            <code>0x1000012</code>
+                            <mode>keyboard</mode>
+                        </slot>
+                    </slots>
+                </dpadbutton>
+            </dpad>
+            <button index="2">
+                <actionname>Close tab: Ctrl+W</actionname>
+                <slots>
+                    <slot>
+                        <code>0x1000021</code>
+                        <mode>keyboard</mode>
+                    </slot>
+                    <slot>
+                        <code>0x57</code>
+                        <mode>keyboard</mode>
+                    </slot>
+                </slots>
+            </button>
+            <button index="3">
+                <actionname>Shift+Tab (Claude mode)</actionname>
+                <slots>
+                    <slot>
+                        <code>0x1000020</code>
+                        <mode>keyboard</mode>
+                    </slot>
+                    <slot>
+                        <code>0x1000001</code>
+                        <mode>keyboard</mode>
+                    </slot>
+                </slots>
+            </button>
+            <button index="10">
+                <actionname>Ctrl+left click (open link)</actionname>
+                <slots>
+                    <slot>
+                        <code>0x1000021</code>
+                        <mode>keyboard</mode>
+                    </slot>
+                    <slot>
+                        <code>1</code>
+                        <mode>mousebutton</mode>
+                    </slot>
+                </slots>
+            </button>
+            <button index="11">
+                <actionname>Right click</actionname>
+                <slots>
+                    <slot>
+                        <code>3</code>
+                        <mode>mousebutton</mode>
+                    </slot>
+                </slots>
+            </button>
+            <button index="9">
+                <actionname>Reset zoom: Ctrl+0</actionname>
+                <slots>
+                    <slot>
+                        <code>0x1000021</code>
+                        <mode>keyboard</mode>
+                    </slot>
+                    <slot>
+                        <code>0x30</code>
+                        <mode>keyboard</mode>
+                    </slot>
+                </slots>
+            </button>
+        </set>
+    </sets>
+</gamecontroller>
+</script>
+<script>
+const $=id=>document.getElementById(id);
+let language='zh';
+try{if(localStorage.getItem('pad-studio-language')==='en')language='en'}catch{}
+const t=(zh,en)=>language==='en'?en:zh;
+const translatedElements=Array.from(document.querySelectorAll('[data-en]'),el=>[el,el.textContent]);
+function renderLanguage(){
+ document.documentElement.lang=t('zh-CN','en');
+ document.title='Pad Studio · '+t('手柄键位编辑器','Gamepad binding editor');
+ $('language').value=language;
+ for(const [el,zh] of translatedElements)el.textContent=t(zh,el.dataset.en);
+ const preset=$('presetKey').value;
+ buildPresets();$('presetKey').value=preset;
+ buildControls();
+ for(const option of $('layer').options)option.textContent=t('第 '+option.value+' 层','Layer '+option.value);
+ stopRecording();
+ if(doc){draw(false);$('notice').textContent=locked()?t('此键用于切换映射层，请在 AntiMicroX 中调整。','This control switches layers. Edit it in AntiMicroX.'):''}
+}
+$('language').onchange=()=>{
+ language=$('language').value;
+ try{localStorage.setItem('pad-studio-language',language)}catch{}
+ renderLanguage();
+};
+const controls=[];
+function buildControls(){
+controls.length=0;
+function add(name,parts){controls.push({name,parts})}
+['A','B','X','Y','View','Guide','Menu',t("左摇杆按下", "Left stick click"),t("右摇杆按下", "Right stick click"),'LB','RB'].forEach((n,i)=>add(n,[['button',i+1]]));
+for(const [i,n] of [[5,'LT'],[6,'RT']])add(n,[['trigger',i],['triggerbutton',2]]);
+for(const [i,n] of [[1,'↑'],[3,'→'],[5,'↓'],[7,'←']]){
+ add(t("方向键 ", "D-pad ")+n,[['dpad',1],['dpadbutton',i]]);
+ for(const [s,label] of [[1,t("左摇杆", "Left stick")],[2,t("右摇杆", "Right stick")]])add(label+' '+n,[['stick',s],['stickbutton',i]]);
+}
+}
+const codes={ESC:0x1000000,TAB:0x1000001,BACKSPACE:0x1000003,ENTER:0x1000004,DELETE:0x1000007,HOME:0x1000010,END:0x1000011,LEFT:0x1000012,UP:0x1000013,RIGHT:0x1000014,DOWN:0x1000015,PAGEUP:0x1000016,PAGEDOWN:0x1000017,SHIFT:0x1000020,CTRL:0x1000021,WIN:0x1000022,ALT:0x1000023,SPACE:32};
+for(let i=1;i<=24;i++)codes['F'+i]=0x100002f+i;
+for(const c of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789')codes[c]=c.charCodeAt(0);
+const names=Object.fromEntries(Object.entries(codes).map(([k,v])=>[v,k]));
+let doc,selected=0,filename='vibe-coding.gamecontroller.amgp';
+function parse(s){const d=new DOMParser().parseFromString(s,'application/xml');if(d.documentElement.tagName!=='gamecontroller'||!d.querySelector('gamecontroller > sets > set[index]'))throw Error(t("请选择 AntiMicroX 的 gamecontroller 配置。", "Choose an AntiMicroX gamecontroller profile."));return d}
+function node(c,create=false){let p=doc.querySelector('sets > set[index="'+CSS.escape($('layer').value)+'"]');for(const [tag,index] of c.parts){let child=p.querySelector(':scope > '+tag+'[index="'+index+'"]');if(!child){if(!create)return null;child=doc.createElement(tag);child.setAttribute('index',index);p.appendChild(child)}p=child}return p}
+function summary(el){if(!el)return t("未绑定", "Unbound");if(el.querySelector('setselect'))return t("切换映射层", "Switch mapping layer");return el.querySelector('actionname')?.textContent||Array.from(el.querySelectorAll('slots > slot'),slot=>{const mode=slot.querySelector('mode')?.textContent,code=slot.querySelector('code')?.textContent;return mode==='keyboard'?(names[Number(code)]||code):mode==='mousemovement'?t("移动鼠标", "Move pointer"):mode==='mousebutton'?(['',t("左键", "Left click"),t("中键", "Middle click"),t("右键", "Right click"),t("上滚", "Scroll up"),t("下滚", "Scroll down"),t("左滚", "Scroll left"),t("右滚", "Scroll right")][Number(code)]||t("鼠标动作", "Mouse action")):mode}).join('+')||t("未绑定", "Unbound")}
+// Positions use the same 600 × 400 coordinate system as the controller outline.
+const faceButtons=[
+ [1,'A',460,200,'#ace88d'],[2,'B',499,161,'#ff998e'],[3,'X',421,161,'#91cbff'],[4,'Y',460,122,'#f3da81']
+];
+function drawMap(){
+ const map=$('mapControls');
+ map.replaceChildren();
+ function key(tag,index,child,x,y,label,style='',ink=''){
+  const i=controls.findIndex(c=>c.parts[0][0]===tag&&c.parts[0][1]===index&&(!child||c.parts[1]?.[1]===child));
+  const button=document.createElement('button');
+  button.className='pad-key '+style;
+  button.textContent=label;
+  button.style.left=(x/6)+'%';button.style.top=(y/4)+'%';
+  if(ink)button.style.setProperty('--ink',ink);
+  const description=controls[i].name+' · '+summary(node(controls[i]));
+  button.title=description;button.setAttribute('aria-label',description);
+  button.setAttribute('aria-pressed',i===selected);
+  button.onclick=()=>{selected=i;draw();map.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});if(matchMedia('(max-width:720px)').matches)$('title').scrollIntoView()};
+  map.append(button);
+ }
+ for(const [i,label,x,y,color] of faceButtons)key('button',i,0,x,y,label,'face',color);
+ for(const [x,trigger,bumper,side] of [[146,5,10,'L'],[454,6,11,'R']]){
+  key('trigger',trigger,2,x,27,side+'T','shoulder');
+  key('button',bumper,0,x,74,side+'B','shoulder');
+ }
+ key('button',5,0,252,155,'▢','small');
+ key('button',6,0,300,113,'X');
+ key('button',7,0,348,155,'☰','small');
+ for(const [tag,index,x,y,r] of [['stick',1,143,155,38],['stick',2,378,240,38],['dpad',1,220,245,31]]){
+  for(const [direction,dx,dy,arrow] of [[1,0,-1,'↑'],[3,1,0,'→'],[5,0,1,'↓'],[7,-1,0,'←']]){
+   key(tag,index,direction,x+dx*r,y+dy*r,arrow,'small');
+  }
+  if(tag==='stick')key('button',index===1?8:9,0,x,y,index===1?'LS':'RS','small');
+ }
+}
+function draw(reset=true){drawMap();const grid=$('grid');grid.replaceChildren();controls.forEach((c,i)=>{const b=document.createElement('button'),s=document.createElement('small');b.className='tile';b.textContent=c.name;s.textContent=summary(node(c));b.append(s);b.setAttribute('aria-pressed',i===selected);b.onclick=()=>{selected=i;draw();if(matchMedia('(max-width:720px)').matches)$('title').scrollIntoView()};grid.append(b)});const el=node(controls[selected]);$('title').textContent=controls[selected].name;$('current').textContent=t("当前绑定 · ", "Current binding \u00b7 ")+summary(el);if(!reset){refreshDraft();return} $('action').value='keyboard';resetDraft();$('notice').textContent=locked()?t("此键用于切换映射层，请在 AntiMicroX 中调整。", "This control switches layers. Edit it in AntiMicroX."):''}
+function load(d){doc=d;$('layer').replaceChildren(...Array.from(d.querySelectorAll('sets > set[index]'),s=>new Option(t("第 ", "Layer ")+s.getAttribute('index')+t(" 层", ""),s.getAttribute('index'))));selected=0;draw()}
+const shortcuts=()=>[
+ [t("确认 / 发送", "Confirm / send"),'ENTER'],[t("取消", "Cancel"),'ESC'],[t("复制", "Copy"),'CTRL+C'],[t("粘贴", "Paste"),'CTRL+V'],[t("撤销", "Undo"),'CTRL+Z'],
+ [t("删除一个字符", "Backspace"),'BACKSPACE'],[t("语音输入", "Voice typing"),'WIN+H'],[t("截图", "Screenshot"),'WIN+SHIFT+S'],[t("切换窗口", "Switch windows"),'ALT+TAB'],
+ [t("切换权限模式", "Switch permission mode"),'SHIFT+TAB'],[t("刷新", "Refresh"),'F5'],[t("关闭标签页", "Close tab"),'CTRL+W']
+];
+const format=keys=>keys.map(k=>k.length>1?k[0]+k.slice(1).toLowerCase():k).join(' + ');
+function buildPresets(){
+ const select=$('presetKey');
+ while(select.options.length>1)select.remove(1);
+ for(const [label,chord] of shortcuts())$('presetKey').add(new Option(label+' · '+format(chord.split('+')),chord));
+}
+let draft=[], recording=false;
+function locked(){return !!node(controls[selected])?.querySelector('setselect')}
+function stopRecording(){
+ recording=false;
+ $('record').setAttribute('aria-pressed','false');
+ $('record').textContent=t("录制快捷键", "Record shortcut");
+}
+function refreshDraft(){
+ const keyboard=$('action').value==='keyboard';
+ $('keyboardTools').hidden=!keyboard;
+ $('action').disabled=$('record').disabled=$('presetKey').disabled=locked();
+ $('apply').disabled=locked()||(keyboard&&(!draft.length||recording));
+ const target=keyboard?format(draft):$('action').selectedOptions[0].textContent;
+ $('preview').textContent=locked()?'':target?t("待应用：", "Pending: ")+controls[selected].name+' → '+target:t("请选择常用动作，或录制一个快捷键。", "Choose an action or record a shortcut.");
+}
+function resetDraft(){
+ stopRecording();draft=[];$('presetKey').value='';refreshDraft();
+}
+$('layer').onchange=()=>draw();
+$('action').onchange=()=>{resetDraft();$('notice').textContent=''};
+$('presetKey').onchange=()=>{
+ stopRecording();draft=$('presetKey').value.split('+').filter(Boolean);
+ $('notice').textContent='';refreshDraft();
+};
+$('record').onclick=()=>{
+ if(recording){stopRecording();refreshDraft();return}
+ recording=true;$('record').setAttribute('aria-pressed','true');
+ $('record').textContent=t("取消录制", "Cancel recording");$('notice').textContent='';
+ refreshDraft();$('preview').textContent=t("正在录制，请按快捷键…", "Recording\u2026 Press your shortcut.");
+};
+$('record').onblur=()=>{if(recording){stopRecording();refreshDraft()}};
+const aliases={Control:'CTRL',Shift:'SHIFT',Alt:'ALT',Meta:'WIN',Escape:'ESC',' ':'SPACE',ArrowLeft:'LEFT',ArrowRight:'RIGHT',ArrowUp:'UP',ArrowDown:'DOWN'};
+$('record').onkeydown=e=>{
+ if(!recording)return;
+ e.preventDefault();e.stopPropagation();
+ if(e.repeat)return;
+ const key=aliases[e.key]||e.key.toUpperCase();
+ if(['CTRL','ALT','SHIFT','WIN'].includes(key)){
+  $('preview').textContent=t("按住 ", "Hold ")+format([key])+t("，再按一个键。", " and press another key.");return;
+ }
+ if(!Object.hasOwn(codes,key)){
+  $('preview').textContent=t("暂不支持这个键，请再按一次其他快捷键，或取消录制。", "Unsupported key. Try another shortcut or cancel recording.");return;
+ }
+ draft=[];
+ for(const [held,name] of [[e.ctrlKey,'CTRL'],[e.altKey,'ALT'],[e.metaKey,'WIN'],[e.shiftKey,'SHIFT']])if(held)draft.push(name);
+ draft.push(key);
+ $('presetKey').value=shortcuts().find(([,v])=>v===draft.join('+'))?.[1]||'';
+ stopRecording();refreshDraft();$('apply').focus();
+};
+$('apply').onclick=()=>{const mode=$('action').value,keys=draft;if($('apply').disabled)return;const el=node(controls[selected],true);for(const n of el.querySelectorAll(':scope > slots,:scope > actionname'))n.remove();if(mode!=='clear'){const slots=el.appendChild(doc.createElement('slots'));for(const key of mode==='keyboard'?keys:[mode]){const slot=slots.appendChild(doc.createElement('slot'));slot.appendChild(doc.createElement('code')).textContent=mode==='keyboard'?'0x'+codes[key].toString(16):key;slot.appendChild(doc.createElement('mode')).textContent=mode==='keyboard'?'keyboard':'mousebutton'}}draw();$('notice').textContent=t("已应用，可以导出配置。", "Applied. Your profile is ready to export.")};
+$('imp').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{load(parse(await f.text()));filename=f.name;$('notice').textContent=t("已导入 ", "Imported ")+filename}catch(err){$('notice').textContent=err.message}e.target.value=''};
+$('exp').onclick=()=>{const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(doc)],{type:'application/xml'})),a=document.createElement('a');a.href=url;a.download=filename.replace(/(?:\.gamecontroller)?\.(amgp|xml)$/i,'')+'.gamecontroller.amgp';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)};
+renderLanguage();
+load(parse($('preset').textContent.trim()));
+</script></html>
