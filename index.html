@@ -684,4 +684,5 @@ $('imp').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.ta
 $('exp').onclick=()=>{const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(doc)],{type:'application/xml'})),a=document.createElement('a');a.href=url;a.download=filename.replace(/(?:\.gamecontroller)?\.(amgp|xml)$/i,'')+'.gamecontroller.amgp';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)};
 renderLanguage();
 load(parse($('preset').textContent.trim()));
-</script></html>
+</script><script defer src="https://pulse.musetee.org/t.js" data-site="gamepad-vibe-coding"></script>
+</html>
